@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding_horizontal">16dp</dimen>
+    <dimen name="screen_padding_vertical">12dp</dimen>
+    <dimen name="card_corner_radius">16dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="item_spacing">12dp</dimen>
+    <dimen name="section_spacing">16dp</dimen>
+    <dimen name="icon_badge_size">44dp</dimen>
+    <dimen name="code_min_height">140dp</dimen>
+    <dimen name="code_max_height">260dp</dimen>
+    <dimen name="console_min_height">180dp</dimen>
+    <dimen name="fab_bottom_clearance">92dp</dimen>
+</resources>

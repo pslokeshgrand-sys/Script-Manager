@@ -1,0 +1,84 @@
+<resources>
+    <string name="app_name">Script Manager</string>
+    <string name="import_script">Import .sh</string>
+    <string name="search_scripts_hint">Search scripts…</string>
+    <string name="filter_all">All</string>
+    <string name="filter_trusted">Trusted</string>
+    <string name="filter_untrusted">Untrusted</string>
+
+    <string name="root_status_checking">Checking root…</string>
+    <string name="root_status_granted">Root access granted</string>
+    <string name="root_status_available">Root binary detected</string>
+    <string name="root_status_denied">Root access denied</string>
+    <string name="root_status_not_found">Device is not rooted</string>
+
+    <string name="root_desc_checking">Scanning standard su binary locations.</string>
+    <string name="root_desc_granted">Superuser verified. Scripts can run with su when enabled.</string>
+    <string name="root_desc_available">Found %1$s. Tap Verify to confirm superuser permission.</string>
+    <string name="root_desc_denied">Superuser prompt was denied or timed out. Standard sh mode remains available.</string>
+    <string name="root_desc_not_found">No su binary found. Scripts will run in standard shell (sh) mode.</string>
+    <string name="action_verify">Verify</string>
+    <string name="action_recheck">Recheck</string>
+
+    <string name="empty_title">No scripts yet</string>
+    <string name="empty_subtitle">Import a local .sh file to inspect its contents, mark it as trusted, and run it safely with live logs.</string>
+    <string name="empty_search_title">No matching scripts</string>
+    <string name="empty_search_subtitle">Try a different search term or filter.</string>
+
+    <string name="label_trusted">Trusted</string>
+    <string name="label_untrusted">Untrusted</string>
+    <string name="label_root">Root (su)</string>
+    <string name="label_shell">Shell (sh)</string>
+    <string name="label_running">Running</string>
+    <string name="label_idle">Idle</string>
+    <string name="label_stopped">Stopped</string>
+    <string name="label_success">Exit %1$d</string>
+    <string name="label_failed">Failed (%1$d)</string>
+
+    <string name="detail_trusted_title">Mark script as trusted</string>
+    <string name="detail_trusted_subtitle">Only trusted scripts can be executed after confirmation.</string>
+    <string name="detail_root_title">Run with root (su)</string>
+    <string name="detail_root_subtitle">Execute commands with superuser privileges.</string>
+    <string name="detail_root_unavailable">Root access not available on this device.</string>
+    <string name="detail_run">Run Script</string>
+    <string name="detail_stop">Stop</string>
+    <string name="detail_preview_title">Script Contents</string>
+    <string name="detail_log_title">Output &amp; Error Logs</string>
+    <string name="detail_log_empty">Run this script to view live stdout and stderr output here.</string>
+    <string name="detail_lines_format">%1$d lines</string>
+    <string name="detail_never_run">Never run</string>
+    <string name="detail_last_run">Last run %1$s</string>
+
+    <string name="confirm_run_title">Confirm execution</string>
+    <string name="confirm_run_message_shell">You are about to run \"%1$s\" in standard shell (sh) mode.\n\nMake sure you have reviewed the script contents above before continuing.</string>
+    <string name="confirm_run_message_root">You are about to run \"%1$s\" with ROOT (su) privileges.\n\nRoot scripts can modify system files and device settings. Only continue if you fully trust this script.</string>
+    <string name="confirm_untrusted_title">Script is untrusted</string>
+    <string name="confirm_untrusted_message">Review the script contents before running. Mark \"%1$s\" as trusted to allow execution.</string>
+    <string name="action_run_now">Run Now</string>
+    <string name="action_trust_and_review">Mark Trusted</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_open">View &amp; Run</string>
+    <string name="action_mark_trusted">Mark as trusted</string>
+    <string name="action_mark_untrusted">Remove trust</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_clear">Clear logs</string>
+    <string name="action_theme">Theme</string>
+
+    <string name="delete_dialog_title">Delete script?</string>
+    <string name="delete_dialog_message">\"%1$s\" will be removed from Script Manager. Your original file will not be deleted.</string>
+
+    <string name="theme_dialog_title">Choose theme</string>
+    <string name="theme_system">Follow system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <string name="msg_import_success">Imported %1$s (marked untrusted until reviewed)</string>
+    <string name="msg_import_invalid">Please select a valid .sh shell script file.</string>
+    <string name="msg_import_error">Could not import script: %1$s</string>
+    <string name="msg_copied">Copied to clipboard</string>
+    <string name="msg_script_deleted">Deleted %1$s</string>
+    <string name="msg_stop_requested">Stopping script…</string>
+    <string name="msg_script_missing">Script file could not be found.</string>
+    <string name="msg_another_running">Another script is currently running. Stop it first.</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding_horizontal">32dp</dimen>
+    <dimen name="screen_padding_vertical">20dp</dimen>
+    <dimen name="card_padding">20dp</dimen>
+    <dimen name="item_spacing">14dp</dimen>
+    <dimen name="section_spacing">20dp</dimen>
+    <dimen name="code_min_height">200dp</dimen>
+    <dimen name="code_max_height">360dp</dimen>
+    <dimen name="console_min_height">240dp</dimen>
+</resources>

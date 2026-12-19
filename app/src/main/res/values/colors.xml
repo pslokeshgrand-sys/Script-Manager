@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 Teal Light Palette -->
+    <color name="md_theme_primary">#0F766E</color>
+    <color name="md_theme_onPrimary">#FFFFFF</color>
+    <color name="md_theme_primaryContainer">#CCFBF1</color>
+    <color name="md_theme_onPrimaryContainer">#042F2E</color>
+
+    <color name="md_theme_secondary">#475569</color>
+    <color name="md_theme_onSecondary">#FFFFFF</color>
+    <color name="md_theme_secondaryContainer">#E2E8F0</color>
+    <color name="md_theme_onSecondaryContainer">#0F172A</color>
+
+    <color name="md_theme_tertiary">#B45309</color>
+    <color name="md_theme_onTertiary">#FFFFFF</color>
+    <color name="md_theme_tertiaryContainer">#FEF3C7</color>
+    <color name="md_theme_onTertiaryContainer">#451A03</color>
+
+    <color name="md_theme_error">#DC2626</color>
+    <color name="md_theme_onError">#FFFFFF</color>
+    <color name="md_theme_errorContainer">#FEE2E2</color>
+    <color name="md_theme_onErrorContainer">#450A0A</color>
+
+    <color name="md_theme_background">#F8FAFC</color>
+    <color name="md_theme_onBackground">#0F172A</color>
+    <color name="md_theme_surface">#F8FAFC</color>
+    <color name="md_theme_onSurface">#0F172A</color>
+    <color name="md_theme_surfaceVariant">#E2E8F0</color>
+    <color name="md_theme_onSurfaceVariant">#475569</color>
+    <color name="md_theme_outline">#94A3B8</color>
+    <color name="md_theme_outlineVariant">#CBD5E1</color>
+    <color name="md_theme_surfaceContainer">#FFFFFF</color>
+    <color name="md_theme_surfaceContainerHigh">#F1F5F9</color>
+
+    <!-- Semantic Status & Console Colors (Light) -->
+    <color name="status_success">#15803D</color>
+    <color name="status_success_container">#DCFCE7</color>
+    <color name="status_warning">#B45309</color>
+    <color name="status_warning_container">#FEF3C7</color>
+    <color name="status_info">#0369A1</color>
+    <color name="status_info_container">#E0F2FE</color>
+
+    <color name="code_surface">#F1F5F9</color>
+    <color name="code_text">#0F172A</color>
+    <color name="code_line_number">#64748B</color>
+
+    <color name="console_surface">#F8FAFC</color>
+    <color name="console_stdout">#0F172A</color>
+    <color name="console_stderr">#B91C1C</color>
+    <color name="console_system">#0F766E</color>
+</resources>
