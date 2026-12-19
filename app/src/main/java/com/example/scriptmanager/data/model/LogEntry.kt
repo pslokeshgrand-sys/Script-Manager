@@ -3,7 +3,8 @@ package com.example.scriptmanager.data.model
 enum class LogStream {
     STDOUT,
     STDERR,
-    SYSTEM
+    SYSTEM,
+    STDIN
 }
 
 data class LogEntry(

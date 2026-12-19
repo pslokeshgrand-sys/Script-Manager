@@ -49,15 +49,34 @@
                 android:layout_weight="1"
                 android:orientation="vertical">
 
-                <TextView
-                    android:id="@+id/tvScriptName"
-                    android:layout_width="wrap_content"
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="middle"
-                    android:maxLines="1"
-                    android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
-                    android:textColor="?attr/colorOnSurface"
-                    tools:text="backup_storage.sh" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:id="@+id/ivPinned"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="4dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_pin_filled"
+                        android:visibility="gone"
+                        app:tint="@color/status_warning"
+                        tools:visibility="visible" />
+
+                    <TextView
+                        android:id="@+id/tvScriptName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:ellipsize="middle"
+                        android:maxLines="1"
+                        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+                        android:textColor="?attr/colorOnSurface"
+                        tools:text="backup_storage.sh" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvScriptMeta"
@@ -67,7 +86,20 @@
                     android:maxLines="1"
                     android:textAppearance="@style/TextAppearance.Material3.BodySmall"
                     android:textColor="?attr/colorOnSurfaceVariant"
-                    tools:text="1.4 KB • 42 lines • Never run" />
+                    tools:text="General • 1.4 KB • 42 lines • Never run" />
+
+                <TextView
+                    android:id="@+id/tvScriptDescription"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:ellipsize="end"
+                    android:maxLines="2"
+                    android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+                    android:textColor="?attr/colorOnSurfaceVariant"
+                    android:visibility="gone"
+                    tools:text="Trims app caches and prints free space."
+                    tools:visibility="visible" />
             </LinearLayout>
 
             <ImageButton
@@ -84,7 +116,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            app:chipSpacingHorizontal="8dp">
+            app:chipSpacingHorizontal="6dp"
+            app:chipSpacingVertical="4dp">
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipTrustStatus"
@@ -107,6 +140,19 @@
                 app:chipMinHeight="28dp"
                 app:ensureMinTouchTargetSize="false"
                 tools:text="Shell (sh)" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipRiskLevel"
+                style="@style/Widget.Material3.Chip.Assist"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:focusable="false"
+                android:visibility="gone"
+                app:chipMinHeight="28dp"
+                app:ensureMinTouchTargetSize="false"
+                tools:text="High risk"
+                tools:visibility="visible" />
 
             <com.google.android.material.chip.Chip
                 android:id="@+id/chipRunStatus"

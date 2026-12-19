@@ -4,6 +4,12 @@
         android:id="@+id/action_open"
         android:title="@string/action_open" />
     <item
+        android:id="@+id/action_edit"
+        android:title="@string/action_edit" />
+    <item
+        android:id="@+id/action_toggle_pin"
+        android:title="@string/action_pin" />
+    <item
         android:id="@+id/action_toggle_trust"
         android:title="@string/action_mark_trusted" />
     <item

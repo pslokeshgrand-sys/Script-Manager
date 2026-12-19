@@ -5,8 +5,17 @@ import com.example.scriptmanager.data.model.ScriptItem
 
 enum class ScriptFilter {
     ALL,
+    PINNED,
     TRUSTED,
+    ROOT,
     UNTRUSTED
+}
+
+enum class ScriptSort {
+    RECENT,
+    NAME,
+    LAST_RUN,
+    RISK
 }
 
 data class MainUiState(
@@ -15,6 +24,7 @@ data class MainUiState(
     val visibleScripts: List<ScriptItem> = emptyList(),
     val query: String = "",
     val filter: ScriptFilter = ScriptFilter.ALL,
+    val sort: ScriptSort = ScriptSort.RECENT,
     val runningScriptId: String? = null
 ) {
     val isFiltered: Boolean

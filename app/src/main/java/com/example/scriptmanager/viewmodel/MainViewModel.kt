@@ -12,6 +12,7 @@ import com.example.scriptmanager.data.model.RootStatus
 import com.example.scriptmanager.data.model.ScriptItem
 import com.example.scriptmanager.ui.state.MainUiState
 import com.example.scriptmanager.ui.state.ScriptFilter
+import com.example.scriptmanager.ui.state.ScriptSort
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -28,22 +29,27 @@ class MainViewModel(
     private val _rootStatus = MutableStateFlow<RootStatus>(RootStatus.Checking)
     private val _query = MutableStateFlow("")
     private val _filter = MutableStateFlow(ScriptFilter.ALL)
+    private val _sort = MutableStateFlow(ScriptSort.RECENT)
+
+    private val _combinedFilters = combine(_query, _filter, _sort) { query, filter, sort ->
+        Triple(query, filter, sort)
+    }
 
     val uiState: StateFlow<MainUiState> = combine(
         _rootStatus,
         repository.scripts,
-        _query,
-        _filter,
+        _combinedFilters,
         runner.state
-    ) { rootStatus, scripts, query, filter, execState ->
+    ) { rootStatus, scripts, (query, filter, sort), execState ->
         val runningId = (execState.phase as? ExecutionPhase.Running)?.scriptId
-        val visible = filterScripts(scripts, query, filter)
+        val visible = filterAndSortScripts(scripts, query, filter, sort)
         MainUiState(
             rootStatus = rootStatus,
             allScripts = scripts,
             visibleScripts = visible,
             query = query,
             filter = filter,
+            sort = sort,
             runningScriptId = runningId
         )
     }.stateIn(
@@ -78,13 +84,31 @@ class MainViewModel(
         _filter.value = filter
     }
 
+    fun setSort(sort: ScriptSort) {
+        _sort.value = sort
+    }
+
     suspend fun importScript(uri: Uri): Result<ScriptItem> {
         return repository.importFromUri(uri)
+    }
+
+    suspend fun exportBackupJson(): String {
+        return repository.exportBackupJson()
+    }
+
+    suspend fun importBackupJson(json: String): Result<Int> {
+        return repository.importBackupJson(json)
     }
 
     fun toggleTrust(item: ScriptItem) {
         viewModelScope.launch {
             repository.setTrusted(item.id, !item.isTrusted)
+        }
+    }
+
+    fun togglePin(item: ScriptItem) {
+        viewModelScope.launch {
+            repository.setPinned(item.id, !item.isPinned)
         }
     }
 
@@ -102,18 +126,42 @@ class MainViewModel(
             scripts: List<ScriptItem>,
             query: String,
             filter: ScriptFilter
+        ): List<ScriptItem> = filterAndSortScripts(scripts, query, filter, ScriptSort.RECENT)
+
+        fun filterAndSortScripts(
+            scripts: List<ScriptItem>,
+            query: String,
+            filter: ScriptFilter,
+            sort: ScriptSort
         ): List<ScriptItem> {
             val normalizedQuery = query.trim().lowercase()
-            return scripts.filter { item ->
+            val filtered = scripts.filter { item ->
                 val matchesFilter = when (filter) {
                     ScriptFilter.ALL -> true
+                    ScriptFilter.PINNED -> item.isPinned
                     ScriptFilter.TRUSTED -> item.isTrusted
+                    ScriptFilter.ROOT -> item.useRoot
                     ScriptFilter.UNTRUSTED -> !item.isTrusted
                 }
                 val matchesQuery = normalizedQuery.isEmpty() ||
-                    item.displayName.lowercase().contains(normalizedQuery)
+                    item.displayName.lowercase().contains(normalizedQuery) ||
+                    item.category.lowercase().contains(normalizedQuery) ||
+                    item.description.lowercase().contains(normalizedQuery)
                 matchesFilter && matchesQuery
             }
+
+            val comparator = when (sort) {
+                ScriptSort.RECENT -> compareByDescending<ScriptItem> { it.isPinned }
+                    .thenByDescending { it.importedAtMillis }
+                ScriptSort.NAME -> compareByDescending<ScriptItem> { it.isPinned }
+                    .thenBy { it.displayName.lowercase() }
+                ScriptSort.LAST_RUN -> compareByDescending<ScriptItem> { it.isPinned }
+                    .thenByDescending { it.lastRunAtMillis ?: -1L }
+                ScriptSort.RISK -> compareByDescending<ScriptItem> { it.isPinned }
+                    .thenByDescending { it.riskLevel.ordinal }
+                    .thenBy { it.displayName.lowercase() }
+            }
+            return filtered.sortedWith(comparator)
         }
     }
 

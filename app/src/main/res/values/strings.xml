@@ -1,10 +1,23 @@
 <resources>
-    <string name="app_name">Script Manager</string>
+    <string name="app_name">Advanced Root Script Manager</string>
+    <string name="nav_terminal">Terminal</string>
+    <string name="nav_permissions">Permissions</string>
+    <string name="nav_logs">Logs</string>
+    <string name="nav_settings">Settings</string>
     <string name="import_script">Import .sh</string>
-    <string name="search_scripts_hint">Search scripts…</string>
+    <string name="new_script">New script</string>
+    <string name="search_scripts_hint">Search scripts, tags, descriptions…</string>
     <string name="filter_all">All</string>
+    <string name="filter_pinned">Pinned</string>
     <string name="filter_trusted">Trusted</string>
+    <string name="filter_root">Root</string>
     <string name="filter_untrusted">Untrusted</string>
+
+    <string name="sort_recent">Most recent</string>
+    <string name="sort_name">Name (A–Z)</string>
+    <string name="sort_last_run">Last run</string>
+    <string name="sort_risk">Highest risk</string>
+    <string name="action_sort">Sort</string>
 
     <string name="root_status_checking">Checking root…</string>
     <string name="root_status_granted">Root access granted</string>
@@ -12,16 +25,16 @@
     <string name="root_status_denied">Root access denied</string>
     <string name="root_status_not_found">Device is not rooted</string>
 
-    <string name="root_desc_checking">Scanning standard su binary locations.</string>
-    <string name="root_desc_granted">Superuser verified. Scripts can run with su when enabled.</string>
-    <string name="root_desc_available">Found %1$s. Tap Verify to confirm superuser permission.</string>
+    <string name="root_desc_checking">Scanning su binaries, BusyBox &amp; SELinux…</string>
+    <string name="root_desc_granted">Superuser verified. %1$s</string>
+    <string name="root_desc_available">Found %1$s. Tap Verify to confirm superuser access.</string>
     <string name="root_desc_denied">Superuser prompt was denied or timed out. Standard sh mode remains available.</string>
-    <string name="root_desc_not_found">No su binary found. Scripts will run in standard shell (sh) mode.</string>
+    <string name="root_desc_not_found">No su binary found. Standard shell (sh) mode available.</string>
     <string name="action_verify">Verify</string>
     <string name="action_recheck">Recheck</string>
 
     <string name="empty_title">No scripts yet</string>
-    <string name="empty_subtitle">Import a local .sh file to inspect its contents, mark it as trusted, and run it safely with live logs.</string>
+    <string name="empty_subtitle">Import a local .sh file or create one from a built-in template with syntax highlighting and live logs.</string>
     <string name="empty_search_title">No matching scripts</string>
     <string name="empty_search_subtitle">Try a different search term or filter.</string>
 
@@ -32,8 +45,12 @@
     <string name="label_running">Running</string>
     <string name="label_idle">Idle</string>
     <string name="label_stopped">Stopped</string>
+    <string name="label_timed_out">Timed out</string>
     <string name="label_success">Exit %1$d</string>
     <string name="label_failed">Failed (%1$d)</string>
+    <string name="label_risk_high">High risk</string>
+    <string name="label_risk_medium">Medium risk</string>
+    <string name="label_risk_low">Low risk</string>
 
     <string name="detail_trusted_title">Mark script as trusted</string>
     <string name="detail_trusted_subtitle">Only trusted scripts can be executed after confirmation.</string>
@@ -42,28 +59,81 @@
     <string name="detail_root_unavailable">Root access not available on this device.</string>
     <string name="detail_run">Run Script</string>
     <string name="detail_stop">Stop</string>
+    <string name="detail_run_options">Run options</string>
     <string name="detail_preview_title">Script Contents</string>
     <string name="detail_log_title">Output &amp; Error Logs</string>
     <string name="detail_log_empty">Run this script to view live stdout and stderr output here.</string>
+    <string name="detail_stdin_hint">Send input (stdin) to running script…</string>
+    <string name="detail_send_stdin">Send</string>
     <string name="detail_lines_format">%1$d lines</string>
     <string name="detail_never_run">Never run</string>
     <string name="detail_last_run">Last run %1$s</string>
+    <string name="detail_sha256_label">SHA-256: %1$s</string>
+    <string name="detail_integrity_warning">File content changed outside the app! Trust was automatically revoked. Review the script carefully before accepting the new hash.</string>
+    <string name="action_accept_hash">Accept new hash</string>
+    <string name="detail_risk_title">Safety Analysis</string>
+    <string name="detail_risk_clean">No risky command patterns detected.</string>
+    <string name="detail_risk_findings_count">%1$d potential warning(s) found. Tap to inspect lines.</string>
+    <string name="detail_risk_view_findings">Inspect warnings</string>
+
+    <string name="options_dialog_title">Execution Options</string>
+    <string name="options_args_hint">CLI arguments (e.g. --verbose \"foo bar\")</string>
+    <string name="options_env_hint">Env vars (one KEY=VALUE per line)</string>
+    <string name="options_workdir_hint">Working directory (optional)</string>
+    <string name="options_timeout_hint">Timeout in seconds (0 = unlimited)</string>
+    <string name="options_mount_master">Global mount namespace (--mount-master)</string>
+    <string name="options_save">Save options</string>
+    <string name="msg_options_saved">Execution options saved</string>
+
+    <string name="editor_title_new">New Script</string>
+    <string name="editor_title_edit">Edit Script</string>
+    <string name="editor_filename_hint">Filename (e.g. tweak.sh)</string>
+    <string name="editor_category_hint">Category</string>
+    <string name="editor_description_hint">Description / notes (optional)</string>
+    <string name="editor_code_hint">#!/system/bin/sh\n</string>
+    <string name="editor_templates">Templates</string>
+    <string name="editor_save">Save</string>
+    <string name="editor_unsaved_title">Discard changes?</string>
+    <string name="editor_unsaved_message">You have unsaved edits. Discard them and leave the editor?</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_keep_editing">Keep editing</string>
+    <string name="msg_script_saved">Saved %1$s</string>
+    <string name="msg_script_saved_trust_revoked">Saved! Content changed, so trust was reset.</string>
+
+    <string name="history_title">Run History</string>
+    <string name="history_empty_title">No runs recorded yet</string>
+    <string name="history_empty_subtitle">Executed runs will appear here with exit codes, durations, and captured logs.</string>
+    <string name="history_clear_title">Clear run history?</string>
+    <string name="history_clear_message">Remove all saved execution records for this script?</string>
+    <string name="history_log_dialog_title">Run Log</string>
 
     <string name="confirm_run_title">Confirm execution</string>
-    <string name="confirm_run_message_shell">You are about to run \"%1$s\" in standard shell (sh) mode.\n\nMake sure you have reviewed the script contents above before continuing.</string>
+    <string name="confirm_run_message_shell">You are about to run \"%1$s\" in standard shell (sh) mode.\n\nMake sure you have reviewed the script contents before continuing.</string>
     <string name="confirm_run_message_root">You are about to run \"%1$s\" with ROOT (su) privileges.\n\nRoot scripts can modify system files and device settings. Only continue if you fully trust this script.</string>
+    <string name="confirm_run_risk_addon">\n\n⚠ Risk warning: %1$s (%2$d finding(s)).</string>
+    <string name="confirm_run_args_addon">\nArguments: %1$s</string>
+    <string name="confirm_run_mount_master_addon">\nNamespace: --mount-master enabled</string>
     <string name="confirm_untrusted_title">Script is untrusted</string>
     <string name="confirm_untrusted_message">Review the script contents before running. Mark \"%1$s\" as trusted to allow execution.</string>
     <string name="action_run_now">Run Now</string>
     <string name="action_trust_and_review">Mark Trusted</string>
     <string name="action_cancel">Cancel</string>
     <string name="action_delete">Delete</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_history">History</string>
     <string name="action_open">View &amp; Run</string>
     <string name="action_mark_trusted">Mark as trusted</string>
     <string name="action_mark_untrusted">Remove trust</string>
+    <string name="action_pin">Pin script</string>
+    <string name="action_unpin">Unpin script</string>
     <string name="action_copy">Copy</string>
+    <string name="action_share">Share</string>
     <string name="action_clear">Clear logs</string>
     <string name="action_theme">Theme</string>
+    <string name="action_backup_export">Export backup</string>
+    <string name="action_backup_import">Restore backup</string>
+    <string name="action_choose_template">Start from template</string>
+    <string name="action_import_file">Import .sh file</string>
 
     <string name="delete_dialog_title">Delete script?</string>
     <string name="delete_dialog_message">\"%1$s\" will be removed from Script Manager. Your original file will not be deleted.</string>
@@ -76,9 +146,74 @@
     <string name="msg_import_success">Imported %1$s (marked untrusted until reviewed)</string>
     <string name="msg_import_invalid">Please select a valid .sh shell script file.</string>
     <string name="msg_import_error">Could not import script: %1$s</string>
+    <string name="msg_backup_exported">Backup exported successfully</string>
+    <string name="msg_backup_imported">Restored %1$d script(s) (marked untrusted)</string>
+    <string name="msg_backup_failed">Backup operation failed: %1$s</string>
     <string name="msg_copied">Copied to clipboard</string>
     <string name="msg_script_deleted">Deleted %1$s</string>
     <string name="msg_stop_requested">Stopping script…</string>
     <string name="msg_script_missing">Script file could not be found.</string>
     <string name="msg_another_running">Another script is currently running. Stop it first.</string>
+    <string name="msg_integrity_blocked">Execution blocked: script file changed on disk.</string>
+    <string name="msg_no_logs_to_share">No logs available to share yet.</string>
+    <string name="msg_hash_accepted">Accepted new SHA-256 hash. Review and re-enable trust to run.</string>
+
+    <!-- Terminal -->
+    <string name="terminal_title">Integrated Terminal</string>
+    <string name="terminal_mode_sh">Shell (sh)</string>
+    <string name="terminal_mode_su">Root (su)</string>
+    <string name="terminal_status_shell">Standard shell (/system/bin/sh)</string>
+    <string name="terminal_status_root">Root shell (%1$s)</string>
+    <string name="terminal_welcome">Type a command below. Switch between Shell (sh) and Root (su) modes above.</string>
+    <string name="terminal_cmd_hint">Enter shell command…</string>
+    <string name="action_cmd_history">Command history</string>
+    <string name="action_clear_cmd_history">Clear command history</string>
+    <string name="msg_cmd_history_empty">No command history yet.</string>
+    <string name="msg_cmd_history_cleared">Command history cleared</string>
+    <string name="msg_root_unavailable_terminal">Root binary (su) not detected on this device.</string>
+
+    <!-- Permissions & Deployment -->
+    <string name="permissions_title">Permission Manager</string>
+    <string name="permissions_info_banner">Default permission: 700. Deploy scripts to /data/local/tmp/ when needed.</string>
+    <string name="permissions_info_banner_fmt">Default permission: %1$s (owner-only 700 recommended). Target directory: %2$s/</string>
+    <string name="permissions_empty">Import or create a script first to manage its permissions and /data/local/tmp/ deployment.</string>
+    <string name="permissions_not_deployed">Not copied to /data/local/tmp/ yet.</string>
+    <string name="action_copy_to_tmp">Copy to /data/local/tmp</string>
+    <string name="action_resync_tmp">Re-sync /data/local/tmp</string>
+    <string name="action_reset_perm">Reset (700)</string>
+    <string name="action_cleanup_tmp">Remove tmp copy</string>
+    <string name="action_apply">Apply</string>
+    <string name="dialog_deploy_title">Copy script to device?</string>
+    <string name="dialog_deploy_message">Copy \"%1$s\" to:\n%2$s\n\nand apply permissions %3$s?</string>
+    <string name="dialog_chmod_title">Change permissions to %1$s?</string>
+    <string name="dialog_chmod_message">Update permissions for \"%1$s\" to %2$s on %3$s?</string>
+    <string name="dialog_reset_perm_title">Reset permissions?</string>
+    <string name="dialog_reset_perm_message">Reset \"%1$s\" back to secure owner-only permissions (700)?</string>
+    <string name="dialog_cleanup_tmp_title">Remove deployed copy?</string>
+    <string name="dialog_cleanup_tmp_message">Delete the file below?\n\n%1$s\n\nYour app library copy will remain safe.</string>
+    <string name="msg_deployed_ok">Copied to %1$s (chmod %2$s)</string>
+    <string name="msg_chmod_ok">Permissions updated to %1$s</string>
+    <string name="msg_cleanup_ok">Removed deployed copy from device</string>
+    <string name="msg_root_required_action">Root access is required for this operation.</string>
+    <string name="delete_dialog_with_tmp_message">\"%1$s\" also has a deployed copy at:\n%2$s\n\nChoose what to delete.</string>
+    <string name="action_delete_app_only">App only</string>
+    <string name="action_delete_both">Delete both</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_section_appearance">Appearance</string>
+    <string name="settings_theme_button">Choose theme (Light / Dark / System)</string>
+    <string name="settings_section_root_defaults">Script Permissions &amp; Defaults</string>
+    <string name="settings_default_perm_label">Default permission for imported &amp; new scripts</string>
+    <string name="settings_perm_700">700 (Recommended)</string>
+    <string name="settings_perm_755">755 (Executable by all)</string>
+    <string name="settings_deploy_dir_hint">Default deploy directory</string>
+    <string name="action_save_settings">Save settings</string>
+    <string name="settings_section_data">History &amp; Safety</string>
+    <string name="settings_clear_all_history">Clear all execution history</string>
+    <string name="settings_clear_all_history_confirm">Delete all saved execution logs across every script?</string>
+    <string name="settings_security_note">Safety policy: imported scripts always start Untrusted and are never executed silently. All file changes and deletions require confirmation, and no undeletable files or owner lockouts are ever created.</string>
+    <string name="msg_settings_saved">Settings saved</string>
+    <string name="msg_unsafe_deploy_dir">Choose /data/local/tmp (or a subdirectory) or /data/adb/scripts.</string>
+    <string name="msg_history_cleared">Execution history cleared</string>
 </resources>

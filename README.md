@@ -1,42 +1,42 @@
-# Script Manager
+# Advanced Root Script Manager
 
-A lightweight **Kotlin + XML** Material 3 Android application for safely importing, reviewing, trusting, and executing local `.sh` shell scripts with live stdout/stderr logging and optional root (`su`) detection.
+A modern **Kotlin + XML** Material 3 Android application for importing, editing, securing, deploying, and executing shell (`.sh`) scripts with root (`su`) and standard shell (`sh`) modes, live output streaming, permission management, and an integrated terminal.
 
 ## Features
-- **Modern Material 3 UI** with edge-to-edge system bar handling and responsive spacing (`sw600dp` tablet support).
-- **Light, Dark & Follow System themes** switchable from the toolbar.
-- **Root permission detection** — passively checks standard `su` binary paths and lets you explicitly verify superuser access (`su -c id`).
-- **Import & manage `.sh` files** via Android's Storage Access Framework (no broad storage permissions required). Imported files are normalized to Unix line endings (`\n`) and stored in private app storage.
-- **Content preview before execution** — line-numbered, copyable monospace viewer.
-- **Trust & confirmation gate** — imported scripts start as *Untrusted*. Execution requires both marking the script as trusted and confirming an execution dialog showing the shell mode (`sh` vs `su`).
-- **Live output & error logs** — concurrent `stdout` and `stderr` streaming, color-coded entries, exit codes, duration, clear & copy actions.
-- **Stop running scripts** at any time with graceful termination and forced fallback.
 
-## Project Architecture
-Single-module lightweight MVVM:
-- `data/model/` — `ScriptItem`, `RootStatus`, `LogEntry`, `ExecutionState`
-- `data/` — `RootDetector`, `ScriptRepository`, `ScriptRunner`
-- `viewmodel/` — `MainViewModel`, `ScriptDetailViewModel`
-- `ui/` — `ScriptDetailActivity`, `ScriptAdapter`, `ThemeDialogHelper`, `MainUiState`
-- `util/` — `Formatters`, `ThemePreferences`
+### 1. Core Script Management
+- Import any `.sh` file via Android Storage Access Framework (no broad storage permission required on Android 8–15).
+- Create & edit scripts in-app with line numbers, **shell syntax highlighting**, 6 starter templates, and unsaved-changes guard.
+- Search scripts by name, category, or description; filter (`All`, `Pinned`, `Trusted`, `Root`, `Untrusted`) and sort (`Recent`, `Name`, `Last run`, `Highest risk`).
+- Automatic root detection (**Magisk**, **KernelSU**, **APatch**, **SuperSU**, generic `su`), `su` version, **BusyBox** path, and **SELinux** status.
+- Real-time `stdout` / `stderr` / `stdin` execution console with exit codes, durations, timeout support, and stop button.
 
-## Build APK with GitHub Actions CI
-This project includes [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) so you can build APKs without installing Android Studio or Gradle locally (ideal for Termux on Android).
+### 2. Root Script & Permission Management (`PermissionManagerActivity`)
+- Managed by [RootCommandManager.kt](app/src/main/java/com/example/scriptmanager/data/RootCommandManager.kt) with single-quoted path escaping and directory safety checks.
+- Copy / re-sync selected scripts into `/data/local/tmp/` (configurable in Settings).
+- Configurable default permission (**`700`** owner-only default for security, or **`755`** when needed).
+- Displays current octal & symbolic permissions (`700` / `-rwx------`), file owner:group, and exact paths for both app storage and `/data/local/tmp/`.
+- One-tap **Reset to `700`**, **`755`**, **Remove tmp copy**, and safe delete (**App only** or **Delete both**), all gated by confirmation dialogs.
+- No undeletable files, anti-removal mechanisms, or owner lockouts.
 
-1. Initialize Git and push this folder to a GitHub repository:
-   ```bash
-   cd ~/MyProject
-   git init
-   git add .
-   git commit -m "Initial Script Manager Android project"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-2. Open your repository on GitHub → **Actions** tab → select the **Build Android APK** workflow run.
-3. Once it finishes, download the **`script-manager-debug-apk`** artifact, extract `app-debug.apk`, and install it on your Android device.
+### 3. Script Protection & History
+- **Trusted Scripts**: Imported scripts always start *Untrusted* and are never executed silently.
+- **SHA-256 Integrity Check**: Detects unexpected external modifications, auto-revokes trust, and blocks execution until reviewed.
+- **Static Risk Analyzer**: Flags **High / Medium / Low** risk patterns (`rm -rf /`, `dd of=/dev/`, `mkfs`, `fastboot`, `curl|sh`, `setenforce 0`, `chmod 777`, `reboot`, etc.) with line numbers before running.
+- **Execution History** (`ExecutionHistoryActivity`): Persists up to 100 runs with exit codes, durations, args, and viewable/shareable logs.
+- **Backup & Restore**: Export/import script library as JSON (restored scripts always default to *Untrusted*).
 
-## Tech Stack
-- **Kotlin** `2.0.21` • **AGP** `8.7.3` • **Gradle** `8.10.2` • **JDK** `17`
-- **minSdk** `24` (Android 7.0) • **targetSdk / compileSdk** `35`
-- **ViewBinding**, **Material 3**, **AndroidX Core/AppCompat/Activity/Lifecycle/RecyclerView/ConstraintLayout**, **Coroutines**
+### 4. Integrated Terminal (`TerminalActivity`)
+- Switch between **Standard Shell (`sh`)** and **Root Shell (`su`)** modes.
+- Live streaming output with color-coded `stdout`, `stderr`, command, and system lines.
+- Persistent **command history** picker & clear action, **Stop** button, copy & share output.
+
+### 5. Settings (`SettingsActivity`) & Material 3 UI
+- Modern dashboard with root status banner, quick-access tiles (**Terminal**, **Permissions**, **Logs**, **Settings**), Light / Dark / Follow System themes, edge-to-edge layout, and `sw600dp` tablet spacing.
+- Configure default permission (`700` / `755`), default deploy directory (`/data/local/tmp`), default timeout, and default `--mount-master` flag.
+
+## Build Instructions (Android Studio or GitHub Actions)
+- **Requirements**: JDK `17`, Android SDK `35`, Gradle `8.10.2`, AGP `8.7.3`, Kotlin `2.0.21`.
+- **SDK Levels**: `minSdk = 26` (Android 8.0) • `compileSdk / targetSdk = 35`.
+- **Android Studio**: Open this folder, sync Gradle, and run or build `app-debug.apk`.
+- **GitHub Actions CI**: Push to `main` to trigger [.github/workflows/build-apk.yml](.github/workflows/build-apk.yml) (`gradle testDebugUnitTest assembleDebug`), then download the **`script-manager-debug-apk`** artifact from the **Actions** tab.

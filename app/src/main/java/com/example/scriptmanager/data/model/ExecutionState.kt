@@ -2,12 +2,17 @@ package com.example.scriptmanager.data.model
 
 sealed class ExecutionPhase {
     data object Idle : ExecutionPhase()
-    data class Running(val scriptId: String, val asRoot: Boolean) : ExecutionPhase()
+    data class Running(
+        val scriptId: String,
+        val asRoot: Boolean,
+        val startedAtMillis: Long = System.currentTimeMillis()
+    ) : ExecutionPhase()
     data class Finished(
         val scriptId: String,
         val exitCode: Int,
         val durationMillis: Long,
-        val wasStopped: Boolean
+        val wasStopped: Boolean,
+        val timedOut: Boolean = false
     ) : ExecutionPhase()
 }
 

@@ -2,13 +2,34 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
     <item
-        android:id="@+id/action_theme"
-        android:icon="@drawable/ic_theme"
-        android:title="@string/action_theme"
+        android:id="@+id/action_edit"
+        android:icon="@drawable/ic_edit"
+        android:title="@string/action_edit"
         app:showAsAction="ifRoom" />
     <item
-        android:id="@+id/action_delete"
-        android:icon="@drawable/ic_delete"
-        android:title="@string/action_delete"
+        android:id="@+id/action_history"
+        android:icon="@drawable/ic_history"
+        android:title="@string/action_history"
         app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_permissions"
+        android:title="@string/nav_permissions"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_pin"
+        android:icon="@drawable/ic_pin"
+        android:title="@string/action_pin"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_share_logs"
+        android:title="@string/action_share"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_theme"
+        android:title="@string/action_theme"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_delete"
+        android:title="@string/action_delete"
+        app:showAsAction="never" />
 </menu>

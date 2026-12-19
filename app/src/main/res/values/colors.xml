@@ -48,4 +48,12 @@
     <color name="console_stdout">#0F172A</color>
     <color name="console_stderr">#B91C1C</color>
     <color name="console_system">#0F766E</color>
+    <color name="console_stdin">#0369A1</color>
+
+    <!-- Shell Syntax Highlighting (Light) -->
+    <color name="syntax_comment">#64748B</color>
+    <color name="syntax_keyword">#0F766E</color>
+    <color name="syntax_string">#15803D</color>
+    <color name="syntax_variable">#B45309</color>
+    <color name="syntax_number">#7C3AED</color>
 </resources>
